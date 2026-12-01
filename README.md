@@ -59,29 +59,29 @@
 
 <h2 align="left">Coding Activity</h2>
 
-> Tổng đóng góp GitHub tích luỹ trong 7 ngày gần nhất (commit, PR, review; gồm cả repo riêng tư). Cập nhật mỗi giờ.
+> Tổng đóng góp GitHub tích luỹ trong 12 tháng gần nhất (commit, PR, review; gồm cả repo riêng tư). Cập nhật mỗi giờ.
 
 <!-- prettier-ignore-start -->
 <!-- START_SECTION:ascii_graph -->
 
 ```
-1,197 đóng góp ┤                                                                                           ╭────────
-1,096 đóng góp ┤                                                                                           │        
-  996 đóng góp ┤                                                                            ╭──────────────╯        
-  895 đóng góp ┤                                                                            │                       
-  794 đóng góp ┤                                                ╭───────────────────────────╯                       
-  693 đóng góp ┤                                 ╭──────────────╯                                                   
-  593 đóng góp ┤                                 │                                                                  
-  492 đóng góp ┤                                 │                                                                  
-  391 đóng góp ┤                                 │                                                                  
-  290 đóng góp ┤                                 │                                                                  
-  190 đóng góp ┤     ╭───────────────────────────╯                                                                  
-   89 đóng góp ┼─────╯                                                                                              
+5,463 đóng góp ┤                                                                                                  ╭─
+4,973 đóng góp ┤                                                                                                 ╭╯ 
+4,483 đóng góp ┤                                                                                                ╭╯  
+3,993 đóng góp ┤                                                                                               ╭╯   
+3,503 đóng góp ┤                                                                                             ╭─╯    
+3,013 đóng góp ┤                                                                                             │      
+2,522 đóng góp ┤                                                                                          ╭──╯      
+2,032 đóng góp ┤                                                                                   ╭──────╯         
+1,542 đóng góp ┤                                                                 ╭─────────────────╯                
+1,052 đóng góp ┤                                                   ╭─────────────╯                                  
+  562 đóng góp ┤                          ╭────────────────────────╯                                                
+   72 đóng góp ┼──────────────────────────╯                                                                         
                ┼─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─┤
-              -7d           -6d           -5d           -4d           -3d           -2d           -1d           now
+             01/12         22/01         15/03         06/05         28/06         19/08         10/10          now
 ```
 
-<sub>Cập nhật 01/12/2026 20:12 (GMT+7)</sub>
+<sub>Cập nhật 01/12/2026 20:15 (GMT+7)</sub>
 
 <!-- END_SECTION:ascii_graph -->
 <!-- prettier-ignore-end -->

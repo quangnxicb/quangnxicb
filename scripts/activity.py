@@ -2,7 +2,7 @@
 """Draw the README "Coding Activity" ASCII graph from GitHub contributions (stdlib only).
 
 Cumulative contributions (commits, PRs, reviews, issues; private ones too when the token can see them)
-over the last 7 days, one column per ~1.7 h, written between the ascii_graph markers of README.md.
+over the last 365 days, one column per ~3.7 days, written between the ascii_graph markers of README.md.
 ponytail: GitHub only gives per-day counts, so the line steps at day starts; switch the source to WakaTime
 (hourly) if real coding hours are wanted.
 """
@@ -15,7 +15,7 @@ import urllib.request
 
 USER = os.environ.get("GH_USER", "quangnxicb")
 TOKEN = os.environ.get("GH_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
-WIDTH, HEIGHT, HOURS = 100, 12, 168
+WIDTH, HEIGHT, HOURS = 100, 12, 365 * 24
 README = os.environ.get("README", "README.md")
 START, END = "<!-- START_SECTION:ascii_graph -->", "<!-- END_SECTION:ascii_graph -->"
 
@@ -61,9 +61,9 @@ def fetch_days(now):
 
 
 def series(days, now):
-    """Cumulative count sampled every HOURS/WIDTH hours across the last 7 days."""
+    """Cumulative count sampled every HOURS/WIDTH hours across the last 365 days."""
     start = now - dt.timedelta(hours=HOURS)
-    base = 0  # caption says "trong 7 ngày gần nhất": count only the window
+    base = 0  # caption says "trong 12 tháng gần nhất": count only the window
     out = []
     for i in range(WIDTH):
         t = start + dt.timedelta(hours=HOURS * (i + 1) / WIDTH)
@@ -71,7 +71,7 @@ def series(days, now):
     return out
 
 
-def plot(values, height=HEIGHT):
+def plot(values, ticks, height=HEIGHT):
     """Minimal port of github.com/guptarohit/asciigraph Plot (same glyphs as the MacroPower profile)."""
     lo, hi = min(values), max(values)
     span = (hi - lo) or 1
@@ -96,7 +96,6 @@ def plot(values, height=HEIGHT):
     pad = " " * (lw + 1)
     step = len(values) // 7
     axis = pad + "┼" + "".join(("┬" if (i + 1) % step == 0 else "─") for i in range(len(values) - 1)) + "┤"
-    ticks = [f"-{7 - k}d" for k in range(7)] + ["now"]
     lab = list(" " * (len(axis) + 4))
     for k, t in enumerate(ticks):
         pos = lw + 1 + k * step - len(t) // 2
@@ -106,7 +105,8 @@ def plot(values, height=HEIGHT):
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    graph = plot(series(fetch_days(now), now))
+    ticks = [(now - dt.timedelta(hours=HOURS * (7 - k) / 7)).strftime("%d/%m") for k in range(7)] + ["now"]
+    graph = plot(series(fetch_days(now), now), ticks)
     stamp = now.astimezone(dt.timezone(dt.timedelta(hours=7))).strftime("%d/%m/%Y %H:%M (GMT+7)")
     block = f"{START}\n\n```\n{graph}\n```\n\n<sub>Cập nhật {stamp}</sub>\n\n{END}"
     text = open(README, encoding="utf-8").read()
