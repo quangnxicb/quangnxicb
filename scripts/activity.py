@@ -63,7 +63,7 @@ def fetch_days(now):
 def series(days, now):
     """Cumulative count sampled every HOURS/WIDTH hours across the last 7 days."""
     start = now - dt.timedelta(hours=HOURS)
-    base = sum(c for d, c in days.items() if d < start.date().isoformat())
+    base = 0  # caption says "trong 7 ngày gần nhất": count only the window
     out = []
     for i in range(WIDTH):
         t = start + dt.timedelta(hours=HOURS * (i + 1) / WIDTH)
